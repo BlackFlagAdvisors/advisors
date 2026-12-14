@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Core Field Manual · Black Flag Advisors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Black Flag Advisors brand tokens. Swap these hex values for the official ones if they differ. */
+:root{
+  --charcoal:#1c1d1b;
+  --gunmetal:#2b3035;
+  --gun2:#383f45;
+  --olive:#5d6541;
+  --olive-l:#e4e6d6;
+  --tan:#c8b38a;
+  --tan-l:#efe6d2;
+  --bone:#f3eee3;
+  --paper:#fffdf8;
+  --ink:#1c1d1b;
+  --muted:#686760;
+  --line:#ddd4c1;
+  --purple:#7b52d6;
+  --purple-d:#5b37b0;
+  --purple-l:#efe8fc;
+  --warn:#b4532f;
+  --warn-l:#f7e2d9;
+  --display:"Bebas Neue",Impact,sans-serif;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.55 var(--sans)}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.02em;line-height:1;margin:0}
+p{margin:0}
+.mono{font-family:var(--mono)}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--charcoal);color:var(--bone);display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:4px solid var(--olive)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tan);text-decoration:none}
+.brand b{font-family:var(--display);font-size:24px;letter-spacing:.06em;color:var(--bone);display:block;line-height:.95}
+.brand small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--tan);text-transform:uppercase}
+.top .sp{flex:1}
+.client{display:flex;align-items:center;gap:8px}
+.client select{background:var(--gunmetal);border:1px solid var(--gun2);border-radius:6px;padding:7px 10px;color:var(--bone);max-width:220px}
+.btn{border:0;border-radius:6px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn-p{background:var(--purple);color:#fff}
+.btn-p:hover{background:var(--purple-d)}
+.btn-o{background:var(--olive);color:#fff}
+.btn-g{background:transparent;color:inherit;border:1px solid currentColor}
+.btn-dk{background:var(--gunmetal);color:var(--bone);border:1px solid var(--gun2)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.status{font-family:var(--mono);font-size:12px;color:var(--tan);white-space:nowrap}
+.status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--olive-l);margin-right:6px;vertical-align:1px}
+.status.saving i{background:var(--tan)}
+.status.saved i{background:#9fbf6a}
+.status.err i{background:var(--warn)}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu .dd{position:absolute;right:0;top:calc(100% + 8px);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px #0004;min-width:240px;padding:6px;z-index:30}
+.menu .dd button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;border-radius:6px;cursor:pointer;font-size:14px}
+.menu .dd button:hover{background:var(--bone)}
+.menu .dd hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--bone);cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--purple);width:16px;height:16px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 62px)}
+.side{background:var(--gunmetal);color:var(--bone);padding:18px 12px;position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto}
+.side h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);margin:14px 10px 8px;font-weight:500}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--bone)}
+.nav button:hover{background:var(--gun2)}
+.nav button.on{background:var(--charcoal);box-shadow:inset 4px 0 0 var(--purple)}
+.nav .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:20px;background:var(--gun2);color:var(--tan);border:2px solid var(--gun2)}
+.nav button.done .num{background:var(--olive);color:#fff;border-color:var(--olive)}
+.nav button.on .num{border-color:var(--purple)}
+.nav .t{font-weight:600;font-size:14px;line-height:1.2}
+.nav .bar{height:4px;border-radius:2px;background:var(--gun2);margin-top:6px;overflow:hidden}
+.nav .bar i{display:block;height:100%;background:var(--tan);width:0}
+.nav button.done .bar i{background:#9fbf6a}
+.nav .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--tan);text-transform:uppercase;display:block;margin-top:2px}
+.side .total{margin:18px 10px 0;padding:12px;border:1px dashed var(--gun2);border-radius:8px;font-family:var(--mono);font-size:12px;color:var(--tan)}
+.side .total b{font-family:var(--display);font-size:30px;color:var(--bone);display:block;font-weight:400}
+
+main{padding:28px clamp(16px,4vw,56px) 80px;max-width:1080px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);font-weight:600}
+.ph{display:flex;align-items:flex-end;gap:18px;margin:6px 0 18px}
+.ph .big{font-family:var(--display);font-size:88px;line-height:.8;color:var(--tan)}
+.ph h1{font-size:clamp(40px,5vw,58px)}
+.ph p{color:var(--muted);margin-top:6px}
+
+.obj{background:var(--charcoal);color:var(--bone);border-radius:10px;padding:16px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:22px}
+.obj .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--tan);border:1px solid var(--tan);border-radius:4px;padding:4px 8px}
+.obj p{font-size:17px}
+
+.sec{margin:28px 0 12px;display:flex;align-items:center;gap:12px}
+.sec h2{font-size:28px;color:var(--gunmetal)}
+.sec::after{content:"";flex:1;height:2px;background:var(--line)}
+.sec .chip{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:var(--olive);color:#fff}
+.sec .chip.pu{background:var(--purple)}
+
+.q{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;transition:border-color .15s}
+.q:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px var(--purple-l)}
+.q.filled{border-left:6px solid var(--olive);padding-left:12px}
+.q .n{font-family:var(--display);font-size:26px;color:var(--olive);line-height:1}
+.q label{font-weight:600;display:block;margin-bottom:8px}
+textarea,input[type=text],input[type=url],input[type=date]{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font-size:15px}
+textarea{min-height:64px;resize:vertical;line-height:1.5}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+
+.ex{background:var(--tan-l);border:1px solid var(--tan);border-radius:12px;padding:18px 20px;margin:10px 0}
+.ex h3{font-size:24px;color:var(--gunmetal);margin-bottom:6px}
+.ex>p{color:#4e4a40;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:var(--gunmetal)}
+.preview{margin-top:14px;background:var(--charcoal);color:var(--bone);border-radius:10px;padding:14px 18px;font-size:17px;line-height:1.5}
+.preview .lbl{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--tan);margin-bottom:6px;text-transform:uppercase}
+.preview em{font-style:normal;color:var(--tan);font-weight:600}
+.preview .blank{color:#8f8d85;border-bottom:1px dashed #8f8d85}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid var(--gunmetal);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:500;font-size:14px}
+.chips button.on{background:var(--gunmetal);color:var(--bone)}
+.chips button:disabled{opacity:.35;cursor:not-allowed}
+.counter{font-family:var(--mono);font-size:13px;margin:10px 0;font-weight:600}
+.counter.ok{color:var(--olive)}
+
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.arch button{text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;position:relative}
+.arch button:hover{border-color:var(--gunmetal)}
+.arch b{font-family:var(--display);font-size:24px;font-weight:400;display:block;letter-spacing:.03em}
+.arch .w{font-size:13px;color:var(--olive);font-weight:600}
+.arch .pr{font-size:13px;margin-top:4px}
+.arch .eg{font-size:12px;color:var(--muted);margin-top:4px}
+.arch button.pri{border-color:var(--purple);background:var(--purple-l)}
+.arch button.sec2{border-color:var(--olive);background:var(--olive-l)}
+.arch .badge{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 6px;border-radius:4px;color:#fff}
+.arch .pri .badge{background:var(--purple)}
+.arch .sec2 .badge{background:var(--olive)}
+
+.dial{display:grid;grid-template-columns:130px minmax(0,1fr) 130px;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #d8c9a6}
+.dial span:last-child{text-align:right}
+.dial span{font-weight:600}
+.dots{display:flex;justify-content:space-between;gap:6px}
+.dots button{flex:1;height:38px;border-radius:6px;border:2px solid var(--gunmetal);background:#fff;cursor:pointer;font-family:var(--display);font-size:20px}
+.dots button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+
+table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+table.t th{background:var(--gunmetal);color:var(--bone);text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:10px;font-weight:500}
+table.t td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t td textarea{min-height:56px;font-size:14px}
+table.t .fac b{display:block;font-family:var(--display);font-size:20px;font-weight:400;letter-spacing:.03em}
+table.t .fac span{font-size:13px;color:var(--muted)}
+.gapbox{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.gapbox input{accent-color:var(--warn);width:18px;height:18px}
+tr.isgap td{background:var(--warn-l)}
+
+.energy .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #d8c9a6}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:34px;height:34px;border-radius:6px;border:2px solid var(--gunmetal);background:#fff;cursor:pointer;font-weight:700;font-size:18px}
+.stepper output{font-family:var(--display);font-size:28px;min-width:36px;text-align:center}
+.ebar{height:10px;border-radius:5px;background:#e3d6b8;margin-top:4px;overflow:hidden}
+.ebar i{display:block;height:100%;background:var(--olive)}
+
+.intel{display:none;margin-top:26px;background:var(--purple-l);border:2px solid var(--purple);border-radius:12px;padding:16px 20px}
+body.fac .intel{display:block}
+.intel h3{font-size:24px;color:var(--purple-d);margin-bottom:8px}
+.intel ul{margin:0;padding-left:20px}
+.intel li{margin:6px 0}
+
+.navbtns{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:20px;border-top:2px solid var(--line)}
+.navbtns .btn{padding:14px 22px;font-size:16px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.card h3{font-size:26px;margin-bottom:8px;color:var(--gunmetal)}
+.rules{list-style:none;counter-reset:r;margin:0;padding:0}
+.rules li{counter-increment:r;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rules li:last-child{border:0}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--display);font-size:26px;color:var(--olive);line-height:1}
+.hero{background:var(--charcoal);color:var(--bone);border-radius:14px;padding:clamp(22px,4vw,40px);margin-bottom:18px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(44px,6vw,72px);color:var(--bone)}
+.hero p{color:#d6cfbf;max-width:60ch;margin-top:10px;font-size:17px}
+.hero .eyebrow{color:var(--tan)}
+.hero svg.bg{position:absolute;right:-40px;bottom:-60px;width:280px;height:280px;color:var(--gun2);opacity:.9}
+
+.core .q{grid-template-columns:minmax(0,1fr)}
+.core .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.core .head label{margin:0}
+.core .from{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.core .draft{background:none;border:1px solid var(--purple);color:var(--purple-d);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.core .draft:hover{background:var(--purple-l)}
+
+.score td{vertical-align:middle}
+.lv{display:flex;gap:6px}
+.lv button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:13px;text-align:left;flex:1;min-width:0;line-height:1.3}
+.lv button b{display:block;font-family:var(--display);font-size:20px;font-weight:400}
+.lv button.on.s1{background:var(--warn-l);border-color:var(--warn)}
+.lv button.on.s2{background:var(--tan-l);border-color:var(--tan)}
+.lv button.on.s3{background:var(--olive-l);border-color:var(--olive)}
+tr.low td{background:#fff4ef}
+.reco{background:var(--charcoal);color:var(--bone);border-radius:12px;padding:16px 20px;margin:14px 0}
+.reco b{color:var(--tan);font-family:var(--display);font-size:26px;font-weight:400;display:block}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{accent-color:var(--purple);width:18px;height:18px;margin-top:3px;flex:none}
+
+.sum h2{font-size:34px;margin:26px 0 8px;color:var(--gunmetal);border-bottom:3px solid var(--olive);padding-bottom:4px}
+.sum dl{margin:0}
+.sum dt{font-weight:600;margin-top:10px}
+.sum dd{margin:2px 0 0;white-space:pre-wrap;color:#33322d}
+.sum dd.empty{color:#a29f94;font-style:italic}
+.sumbar{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 20px}
+
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:var(--paper);border-radius:12px;max-width:560px;width:100%;padding:22px 24px}
+.modal h3{font-size:30px;margin-bottom:8px}
+.modal p{color:var(--muted);font-size:14px;margin:8px 0}
+.modal .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto}
+  .nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .nav button{min-width:170px}
+  .side .total,.side h4{display:none}
+  .top{flex-wrap:wrap}
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .dial{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .dial .dots{grid-column:1/-1;order:3}
+  .q{grid-template-columns:minmax(0,1fr)}
+  .lv{flex-direction:column}
+}
+@media print{
+  .top,.side,.navbtns,.sumbar,.intel{display:none!important}
+  .layout{display:block}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  .sum h2{break-after:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" data-act="go" data-step="start" aria-label="Back to briefing">
+    <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><path d="M5 24 L24 20.5 L43 24 L24 27.5 Z" fill="currentColor" opacity=".5"/><path d="M24 5 L27.5 24 L24 43 L20.5 24 Z" fill="currentColor"/><path d="M24 5 L27.5 24 L20.5 24 Z" fill="#7b52d6"/></svg>
+    <span><b>Black Flag Advisors</b><small>Brand Core Field Manual</small></span>
+  </a>
+  <span class="sp"></span>
+  <div class="client">
+    <select id="clientSel" aria-label="Client"></select>
+    <button class="btn btn-dk" data-act="newclient">+ New client</button>
+  </div>
+  <label class="toggle"><input type="checkbox" id="facToggle"> Facilitator mode</label>
+  <span class="status" id="status"><i></i>Ready</span>
+  <details class="menu">
+    <summary class="btn btn-dk">Data ▾</summary>
+    <div class="dd">
+      <button data-act="exportmd">Download answers as Markdown (for the copy tool)</button>
+      <button data-act="exportjson">Download backup (.json)</button>
+      <button data-act="importjson">Restore from backup (.json)</button>
+      <hr>
+      <button data-act="settings">Google Sheet sync settings</button>
+      <button data-act="syncnow">Send to Google Sheet now</button>
+      <hr>
+      <button data-act="renameclient">Rename this client</button>
+      <button data-act="deleteclient">Delete this client from this browser</button>
+    </div>
+  </details>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <h4>Mission route</h4>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="total" id="total"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box" id="modalBox"></div>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+/* ---------------- CONTENT ---------------- */
+
+const VALUES = ["Courage","Honesty","Simplicity","Craft","Generosity","Independence","Loyalty","Curiosity","Speed","Rigor","Warmth","Play","Freedom","Service","Grit","Respect","Excellence","Self-reliance","Community","Tradition","Innovation","Faith","Clarity","Resilience","Fun","Accountability","Humility","Abundance"];
+
+const ARCHETYPES = [
+  ["Innocent","Safety, simplicity","“Life can be good and simple”","Optimistic, pure","Dove, Coca-Cola"],
+  ["Explorer","Freedom, discovery","“Go find your own path”","Adventurous, independent","Patagonia, Jeep"],
+  ["Sage","Truth, understanding","“We'll help you understand”","Wise, measured","Google, The Economist"],
+  ["Hero","Mastery, triumph","“You can rise to the challenge”","Bold, driven","Nike, FedEx"],
+  ["Outlaw","Disruption, liberation","“Break the rules that don't work”","Defiant, raw","Harley-Davidson, Liquid Death"],
+  ["Magician","Transformation","“We make the impossible real”","Visionary, charismatic","Disney, Tesla"],
+  ["Everyman","Belonging, realness","“You're fine just as you are”","Down-to-earth, friendly","IKEA, Target"],
+  ["Lover","Intimacy, pleasure","“You deserve to feel this good”","Warm, sensual","Chanel, Godiva"],
+  ["Jester","Joy, fun","“Lighten up”","Playful, witty","Old Spice, M&M's"],
+  ["Caregiver","Protection, support","“We've got you”","Nurturing, reassuring","Johnson & Johnson, Volvo"],
+  ["Creator","Expression, originality","“Make something that matters”","Inventive, artistic","Adobe, LEGO"],
+  ["Ruler","Control, stability","“Lead with confidence”","Authoritative, polished","Rolex, Mercedes-Benz"]
+];
+
+const VOICE = [["funny","Funny","Serious"],["casual","Casual","Formal"],["irreverent","Irreverent","Respectful"],["enthusiastic","Enthusiastic","Matter-of-fact"]];
+
+const PRISM = [
+  ["physique","Physique","What do people see, touch, hear? (Logo, colors, packaging, site, space)"],
+  ["personality","Personality","If the brand were a person, who?"],
+  ["culture","Culture","What values and origins shape how it behaves?"],
+  ["relationship","Relationship","What's the bond with the customer? (Mentor, friend, partner, expert, rebel ally)"],
+  ["reflection","Reflection","How does the brand picture its typical customer?"],
+  ["selfimage","Self-image","How do customers feel about themselves when they use it?"]
+];
+
+const ENERGY = [["ideas","Generating ideas and starting new things"],["people","Connecting with people and being out front"],["doing","Hands-on doing and reading the moment"],["systems","Systems, numbers and details"]];
+
+const STORY = [["customer","Customer"],["goal","Wants (goal)"],["villain","Stuck because of (villain / problem)"],["empathy","We understand because (empathy)"],["authority","We've (authority / proof)"],["plan","We give them (a simple plan)"],["failure","So they avoid (failure)"],["success","And end up (success)"]];
+
+const ONLY = [["what","What: We are the only ___ (category)"],["how","How: that ___ (unique difference)"],["who","Who: for ___ (best-fit customer)"],["where","Where: in ___ (place or market)"],["why","Why: who want ___ (need or job)"],["when","When: in an era of ___ (the trend that makes it matter now)"]];
+
+const PARTS = [
+ { id:"p0", n:"0", title:"Founder", sub:"How you show up and how you build",
+   goal:"Know how the founder comes across at their best and how they naturally create value, so the brand fits the person who has to carry it.",
+   blocks:[
+    {t:"qs", h:"How people see you", items:[
+      ["0.1","When people introduce you, what do they say you're “the person for”?"],
+      ["0.2","What do people praise you for that feels easy, almost too easy, to you?"],
+      ["0.3","In what situations do you hold the room? When do you lose it?"],
+      ["0.4","Describe yourself at your best in two words: one describing word and one role (“steady guide,” “fierce builder”)."],
+      ["0.5","When you're trying to sound impressive, what do you overdo or fake?"]]},
+    {t:"mirrors"},
+    {t:"qs", h:"How you naturally build", items:[
+      ["0.6","Think of the times money came easiest. What were you actually doing?"],
+      ["0.7","Which part of the work gives you energy, and which drains you?"],
+      ["0.8","Are you better at starting things or finishing them? Out front or behind the scenes?"],
+      ["0.9","What could you do every week for five years without burning out?"],
+      ["0.10","Where do things stall when you're the bottleneck?"],
+      ["0.11","Rank how comfortable you are showing up: on camera, on stage, in writing, one-on-one."],
+      ["0.12","Who do you need beside you to cover what you don't do well?"]]},
+    {t:"energy"}
+   ],
+   listen:[
+    "<b>Strong:</b> 0.1 and the Three Mirrors agree, and the easiest money (0.6) matches what the brand wants to sell.",
+    "<b>Weak:</b> the founder describes who they think they should be. Push with: “What did the three people actually say?”",
+    "<b>Fit check:</b> a brand that needs daily video from a founder who ranks camera last (0.11) will stall. Change the brand or the team, not the founder."]},
+
+ { id:"p1", n:"1", title:"Why", sub:"Purpose, belief, values",
+   goal:"One sentence of purpose and 3–5 values that actually guide decisions.",
+   blocks:[
+    {t:"qs", items:[
+      ["1.1","Why did you start this? Tell the story of the moment you decided."],
+      ["1.2","What makes you angry about how your industry does things?"],
+      ["1.3","What do you believe about your customers or your field that most competitors don't?"],
+      ["1.4","If you disappeared tomorrow, what would your customers lose (besides the product)?"],
+      ["1.5","Finish the sentence: “We exist so that ___.”"],
+      ["1.6","Name a time you turned down money, a client or an easy shortcut. Why?"],
+      ["1.7","What do you want to be true about the world in 10 years because your business existed?"],
+      ["1.8","What does a customer's yes change beyond themselves? Is there a number behind that mission?"]]},
+    {t:"values"}
+   ],
+   listen:[
+    "<b>Strong:</b> a specific enemy or injustice (1.2), a story with a date and a place (1.1), a value that cost them something (1.6).",
+    "<b>Weak:</b> “quality,” “customer service,” “integrity” with no example. These are table stakes, not values. Push with: “Tell me about a time that cost you.”",
+    "<b>Sinek's test:</b> if the purpose sentence could be printed on a competitor's wall unchanged, it isn't done."]},
+
+ { id:"p2", n:"2", title:"Who", sub:"The audience and their story",
+   goal:"A picture of one best-fit customer, the job they hire you for, and the story they're living, told with them as the hero.",
+   blocks:[
+    {t:"qs", h:"The customer", items:[
+      ["2.1","Describe your single best customer ever. Name, situation, why they were great."],
+      ["2.2","What was going on in their life or business the day they went looking for you?"],
+      ["2.3","Functional job: what task did they need done?"],
+      ["2.4","Emotional job: how did they want to feel instead of how they felt?"],
+      ["2.5","Social job: how did they want to be seen by others?"],
+      ["2.6","What did they try before you, or what would they do if you didn't exist?"],
+      ["2.7","What's the villain in their story? (A person, a system, a fear, a broken status quo.)"],
+      ["2.8","What's at stake if they do nothing? What does failure look like for them?"],
+      ["2.9","What does success look like 12 months after working with you? Be concrete."],
+      ["2.10","What words do customers use to describe their problem? (Quote them exactly.)"],
+      ["2.11","Who is NOT a fit, even if they'd pay?"]]},
+    {t:"qs", h:"Reader Map", items:[
+      ["2.12","Empathy map: on a hard day, what does your customer see, hear, think and feel? Write it as real scenes."],
+      ["2.13","Identity ladder: their surface objection, the fear under it, what saying yes would say about them, and what others would think."],
+      ["2.14","What do they believe now that keeps them stuck, and where did that belief come from?"],
+      ["2.15","State map: how do they feel before finding you, at the moment it clicks, and when they say yes?"],
+      ["2.16","Motive Map: their core drive, the deeper desire under it, and their own emotional and logical reasons to act."],
+      ["2.17","B.R.A.V.O.: the blame to lift off them, the results they want, their anxieties, their vision, and opinions of theirs you agree with."],
+      ["2.18","Where can we read their exact words? (Reviews, DMs, intake forms, sales call notes, comments)"]]},
+    {t:"story"}
+   ],
+   listen:[
+    "<b>Strong:</b> a real person (2.1), customer language quoted word for word (2.10), a clear “not for” list (2.11).",
+    "<b>Weak:</b> “everyone who needs ___” or demographics only (age, income). Push with: “What was happening the day they Googled you?”",
+    "<b>Hero check:</b> if the brand is the hero of the story, rewrite it. The brand is the guide."]},
+
+ { id:"p3", n:"3", title:"Different", sub:"Positioning and onlyness",
+   goal:"One onlyness statement that a competitor could not truthfully claim.",
+   blocks:[
+    {t:"qs", items:[
+      ["3.1","If a customer didn't hire you, what would they do instead? List the real alternatives, including “do it themselves” and “do nothing.”"],
+      ["3.2","What do you have or do that those alternatives don't? (Skills, method, background, location, access, story.)"],
+      ["3.3","For each item in 3.2: so what? What does it let the customer get or avoid?"],
+      ["3.4","Which customers care most about that value? (Check against 2.1.)"],
+      ["3.5","What market or category do you want to be compared against? What category would make your strengths obvious?"],
+      ["3.6","What do you refuse to do that competitors do?"],
+      ["3.7","What's the one thing you'd want a customer to say about you to a friend, in eight words or fewer?"],
+      ["3.8","S.C.A.L.E.: which customer level is each offer built for, and at what price?"],
+      ["3.9","One Belief: “[new opportunity] is the key to [their desire], and it's only possible through [your mechanism].” What is your mechanism called?"]]},
+    {t:"only"}
+   ],
+   listen:[
+    "<b>Strong:</b> a difference rooted in something hard to copy: an origin story, a method, a place, a lived experience.",
+    "<b>Weak:</b> “better service,” “more experience,” “we care more.” Push with: “Could your top competitor say that and be telling the truth?”",
+    "<b>Order matters:</b> alternatives first (3.1), then attributes, then value, then customer, then category. Skipping to the category is the most common mistake."]},
+
+ { id:"p4", n:"4", title:"Personality", sub:"Archetype and voice",
+   goal:"One primary archetype, one supporting archetype, and four voice settings a writer can follow.",
+   blocks:[
+    {t:"arch"},
+    {t:"qs", items:[
+      ["4.1","Primary archetype: the one-sentence reason"],
+      ["4.2","Secondary archetype: how it shows up"],
+      ["4.3","If your brand walked into a party, how would it act? Who would it talk to first?"],
+      ["4.4","Three words you want people to use about you, and three words you'd hate."],
+      ["4.5","Name a brand (any industry) whose vibe you'd steal. What exactly?"],
+      ["4.6","Name a brand you never want to sound like. Why?"]]},
+    {t:"voice"}
+   ],
+   listen:[
+    "<b>Strong:</b> the archetype matches the customer's emotional job from 2.4, and the founder (Part 0) can play it on a bad day.",
+    "<b>Weak:</b> picking Hero or Sage because they sound impressive. Push with: “Which one would your best customer pick for you?”",
+    "<b>Conflict alert:</b> primary and secondary archetypes that pull opposite ways (Ruler + Jester, Caregiver + Outlaw) can work, but only on purpose."]},
+
+ { id:"p5", n:"5", title:"Perception", sub:"Identity prism and gaps",
+   goal:"See where how the brand wants to be seen differs from how it is seen today. The gaps are the work.",
+   blocks:[
+    {t:"prism"},
+    {t:"qs", items:[
+      ["5.1","What's the most common thing people misunderstand about you?"],
+      ["5.2","Where do people first meet your brand? What do they see in the first 5 seconds?"],
+      ["5.3","Does what they see there match Parts 1–4? Where doesn't it?"],
+      ["5.4","What's one thing you're saying or showing now that you'd stop tomorrow if you could?"]]}
+   ],
+   listen:[
+    "<b>Strong:</b> the client is surprised by at least one “Actual today” answer. That surprise is the most valuable moment in the session.",
+    "<b>Weak:</b> the “Actual” column filled by the founder guessing. Get real customer words, even just 3.",
+    "<b>Neumeier's rule:</b> a brand isn't what you say it is. It's what they say it is. The gaps are the brief for every next step."]},
+
+ { id:"p6", n:"6", title:"Promise", sub:"Promise and proof",
+   goal:"One promise the brand makes every time, backed by proof a skeptic would accept.",
+   blocks:[
+    {t:"qs", items:[
+      ["6.1","Consumer insight: what truth about your customer, once said out loud, makes them nod? (“I'm tired of ___.”)"],
+      ["6.2","Functional benefit: what do they get, measurably?"],
+      ["6.3","Emotional benefit: how do they feel?"],
+      ["6.4","Reasons to believe: list every piece of proof. Results, numbers, credentials, testimonials, guarantees, years, story."],
+      ["6.5","Which proof in 6.4 is strongest? Which is missing that you need?"],
+      ["6.6","Finish: “Every time someone works with us, they can count on ___.”"],
+      ["6.7","What would make a customer say “I'd never switch”? What are you doing now to earn that?"],
+      ["6.8","Brand essence: two or three words that sum up everything above."],
+      ["6.9","Offer ladder: each offer, its price, its guarantee and the natural next step."],
+      ["6.10","Belief Builder: one Headliner story (“I want that”), one Mirror (“that's me”) and one Underdog (“if they can, I can”). Note permission for each."],
+      ["6.11","Why Now Matrix: for each offer, the real limit and its reason, the customer's internal reasons, and external dates."],
+      ["6.12","3R: when a tactic would lift revenue but risk reputation or relationship, where is your line?"],
+      ["6.13","Can you keep this promise using how you naturally work (Part 0)? What would have to change?"]]},
+    {t:"proof"}
+   ],
+   listen:[
+    "<b>Strong:</b> the promise in 6.6 connects straight back to the customer's success picture in 2.9.",
+    "<b>Weak:</b> promises the business can't keep every time. Push with: “Would your worst week still deliver this?”",
+    "<b>Keller's ladder:</b> awareness, then meaning, then judgments and feelings, then loyalty. If 6.7 is blank, the brand stops at meaning."]},
+
+ { id:"p7", n:"7", title:"Copy Kit", sub:"What the copy tool loads", tag:"Copy tool clients",
+   goal:"Everything the copy tool needs to write and review in the client's voice, held to their real proof and limits.",
+   blocks:[
+    {t:"qs", h:"Voice", items:[
+      ["7.1","Paste or link 3–5 pieces you wrote that sound most like you or performed best."],
+      ["7.2","Phrases you use all the time."],
+      ["7.3","Words, phrases or formats you'd never use (dashes, emoji, slang, jargon)."],
+      ["7.4","Every offer, program and method name, spelled exactly as it should appear."]]},
+    {t:"qs", h:"Stories", items:[
+      ["7.5","Origin story: the real moment, with date, place and detail."],
+      ["7.6","A stumble story: a time it went wrong, and the lesson."],
+      ["7.7","Faith, spiritual or values language: what's in bounds and what isn't?"]]},
+    {t:"qs", h:"Rules and limits", items:[
+      ["7.8","Claims you can't make (income, health, legal) and disclaimers you must include."],
+      ["7.9","Tactics you refuse to use, even if they'd work."]]},
+    {t:"qs", h:"Channels and results", items:[
+      ["7.10","Where you publish, your list or audience size, and how often you send."],
+      ["7.11","Launch rhythm and sending limits (for example, emails per day during a launch)."],
+      ["7.12","Best-performing subject lines, ads, posts and pages, plus any A/B test results."],
+      ["7.13","Image rules: who should appear, and where approved images live."],
+      ["7.14","Who approves copy before it ships?"]]}
+   ],
+   listen:[
+    "<b>Strong:</b> real samples the client is proud of (7.1) and concrete results (7.12). These become the tool's field rules.",
+    "<b>Weak:</b> samples someone else wrote, or “we haven't tracked anything.” Start a results log on day one."]}
+];
+
+const CORE = [
+  ["core_founder","Founder at their best","0.1–0.4, Three Mirrors"],
+  ["core_build","How the business builds","0.6–0.12, energy map"],
+  ["core_purpose","Purpose: We exist so that…","1.5, 1.7"],
+  ["core_values","Core values (3–5, each with a proof behavior)","Part 1 field exercise"],
+  ["core_customer","Best-fit customer","2.1, 2.11, 3.4"],
+  ["core_problem","Their problem, in their words","2.7, 2.10"],
+  ["core_job","The job we're hired for (functional / emotional / social)","2.3–2.5"],
+  ["core_onlyness","Onlyness statement","Part 3 field exercise"],
+  ["core_level","Customer level by offer (S.C.A.L.E.)","3.8, 6.9"],
+  ["core_onebelief","One Belief","3.9"],
+  ["core_archetype","Archetype (primary + secondary)","Part 4"],
+  ["core_voice","Voice: We sound ___, but never ___","Part 4 voice"],
+  ["core_promise","Brand promise","6.6"],
+  ["core_rtb","Top 3 reasons to believe","6.4, 6.5, proof buckets"],
+  ["core_essence","Brand essence (2–3 words)","6.8"],
+  ["core_story","One-line story","Part 2 story line"],
+  ["core_gap","Biggest perception gap to close","Part 5"]
+];
+
+const SCORE = [
+  ["0","Founder","Describes who they think they should be","Self-view only, no outside input","Self-view and Three Mirrors agree; energy map clear","Founder-fit session and team plan"],
+  ["1","Why","Generic purpose, no stories","Purpose clear, values untested","Purpose + values with real proof","Founder story and values workshop"],
+  ["2","Who","“Everyone”","One segment, no customer words","Named best-fit customer, quoted language","Customer interviews (5–10)"],
+  ["3","Different","Same claims as competitors","Difference real but not sharp","Onlyness statement passes the competitor test","Positioning sprint"],
+  ["4","Personality","No agreement on character","Archetype picked, voice vague","Archetype + voice rules a writer can use","Voice and messaging guide"],
+  ["5","Perception","No customer input","Some input, gaps unclear","Gaps named and ranked","Brand audit and visual refresh"],
+  ["6","Promise","Promise can't be kept or proved","Promise clear, proof thin","Promise + proof in all three buckets","Proof and content plan (case studies, testimonials)"],
+  ["7","Copy Kit","No samples, no results","Samples, but no results data","Samples, rules, proof and results ready to load","Copy tool build"]
+];
+
+const FLAGS = [
+  "Founder and team answers disagree on Parts 1 or 2. Fix alignment before any design work.",
+  "The “best customer” in 2.1 is not who they currently market to.",
+  "The archetype they want doesn't match how customers describe them in Part 5.",
+  "They want a new logo but score 1 in Parts 2 or 3. Strategy comes first.",
+  "The brand asks the founder to be someone they're not, like a writer pushed into daily video (0.11).",
+  "The founder is the bottleneck in delivery (0.10) and the promise depends on them alone."
+];
+
+const DELIV = [
+  "Brand Core one-pager, cleaned up and sent within 48 hours",
+  "Scorecard with the lowest-scoring part highlighted",
+  "Recommended next engagement from the “If low, offer” column",
+  "Brand Core saved as the source document for copy, design and AI prompts"
+];
+
+const STEPS = [{id:"start",n:"⚑",title:"Briefing",sub:"Set up the session"}]
+  .concat(PARTS.map(p=>({id:p.id,n:p.n,title:p.title,sub:p.sub,tag:p.tag})))
+  .concat([{id:"core",n:"★",title:"Brand Core",sub:"The one-page output"},
+           {id:"score",n:"✔",title:"Scorecard",sub:"Facilitator debrief",tag:"Facilitator"},
+           {id:"summary",n:"☰",title:"Summary",sub:"Print or export"}]);
+
+/* ---------------- STATE ---------------- */
+
+const KEY = "bfa-brandcore-v1";
+let db = null;
+try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!db || typeof db !== "object" || !db.clients) db = {current:null, clients:{}, settings:{webhook:"", fac:false}};
+if (!db.settings) db.settings = {webhook:"", fac:false};
+let step = "start";
+
+const $ = s => document.querySelector(s);
+const main = $("#main");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-5);
+const cur = () => db.clients[db.current] || null;
+const A = () => (cur() ? cur().a : {});
+const g = k => { const v = A()[k]; return v == null ? "" : v; };
+const filled = v => Array.isArray(v) ? v.length > 0 : (typeof v === "number" ? v > 0 : (v === true || (typeof v === "string" && v.trim() !== "")));
+
+function setv(k, v) {
+  const c = cur(); if (!c) return;
+  c.a[k] = v; c.updated = new Date().toISOString();
+  queueSave(); refreshNav();
+}
+
+/* ---------------- SAVE + SYNC ---------------- */
+
+let saveT = null, syncT = null;
+function setStatus(cls, txt){ const el = $("#status"); el.className = "status " + cls; el.innerHTML = "<i></i>" + esc(txt); }
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
+  catch (e) { setStatus("err", "Not saved: browser storage full or blocked"); return false; }
+}
+function queueSave() {
+  setStatus("saving", "Saving…");
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    if (persist()) setStatus("saved", "Saved " + new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}));
+  }, 300);
+  if (db.settings.webhook) { clearTimeout(syncT); syncT = setTimeout(() => sync(false), 4000); }
+}
+function payload() {
+  const c = cur(); const a = c.a; const core = {}; const scores = {};
+  CORE.forEach(([k]) => core[k] = a[k] || "");
+  SCORE.forEach(([n]) => scores["score_" + n] = a["score_" + n] || "");
+  return {id:c.id, name:c.name, session:a.session_date || "", updated:c.updated, core, scores, answers:a};
+}
+async function sync(manual) {
+  const url = db.settings.webhook; const c = cur();
+  if (!url || !c) { if (manual) openSettings(); return; }
+  setStatus("saving", "Sending to Sheet…");
+  try {
+    await fetch(url, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload())});
+    setStatus("saved", "Saved + sent to Sheet " + new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}));
+  } catch (e) { setStatus("err", "Saved here; Sheet send failed"); }
+}
+
+/* ---------------- CLIENTS ---------------- */
+
+function newClient(name) {
+  const id = uid();
+  db.clients[id] = {id, name: name || "New client", created:new Date().toISOString(), updated:new Date().toISOString(), a:{}};
+  db.current = id; persist(); renderClients(); go("start");
+}
+function renderClients() {
+  const sel = $("#clientSel");
+  const list = Object.values(db.clients).sort((x,y) => (y.updated||"").localeCompare(x.updated||""));
+  sel.innerHTML = list.length ? list.map(c => `<option value="${esc(c.id)}"${c.id===db.current?" selected":""}>${esc(c.name)}</option>`).join("") : `<option value="">No clients yet</option>`;
+  sel.disabled = !list.length;
+}
+$("#clientSel").addEventListener("change", e => { db.current = e.target.value; persist(); go(step); });
+
+/* ---------------- PROGRESS ---------------- */
+
+function keysFor(p) {
+  const ks = [];
+  p.blocks.forEach(b => {
+    if (b.t === "qs") b.items.forEach(([n]) => ks.push("q_" + n));
+    if (b.t === "values") ks.push("values_sel");
+    if (b.t === "story") ks.push("sb_customer");
+    if (b.t === "only") ks.push("only_what");
+    if (b.t === "arch") ks.push("arch_primary");
+    if (b.t === "voice") ks.push("voice_funny");
+    if (b.t === "prism") PRISM.forEach(([k]) => ks.push("prism_" + k + "_int"));
+    if (b.t === "proof") ks.push("proof_hard");
+    if (b.t === "mirrors") ks.push("mirror_1_bring");
+    if (b.t === "energy") ks.push("energy_ideas","energy_people","energy_doing","energy_systems");
+  });
+  return ks;
+}
+function pct(id) {
+  const a = A();
+  if (id === "core") { const f = CORE.filter(([k]) => filled(a[k])).length; return f / CORE.length; }
+  if (id === "score") { const f = SCORE.filter(([n]) => filled(a["score_" + n])).length; return f / SCORE.length; }
+  const p = PARTS.find(x => x.id === id); if (!p) return 0;
+  const ks = keysFor(p); if (p.id === "p0") { const e = ["energy_ideas","energy_people","energy_doing","energy_systems"]; const any = e.some(k => filled(a[k])); const base = ks.filter(k => !e.includes(k)); return (base.filter(k => filled(a[k])).length + (any ? 1 : 0)) / (base.length + 1); }
+  return ks.filter(k => filled(a[k])).length / ks.length;
+}
+function refreshNav() {
+  $("#nav").innerHTML = STEPS.map(s => {
+    const has = !["start","summary"].includes(s.id);
+    const p = has && cur() ? pct(s.id) : 0;
+    const done = has && p >= 0.999;
+    return `<button class="${s.id===step?"on":""} ${done?"done":""}" data-act="go" data-step="${s.id}">
+      <span class="num">${done ? "✓" : esc(s.n)}</span>
+      <span><span class="t">${esc(s.title)}</span>${s.tag?`<span class="tag">${esc(s.tag)}</span>`:""}${has?`<span class="bar"><i style="width:${Math.round(p*100)}%"></i></span>`:""}</span>
+    </button>`;
+  }).join("");
+  if (cur()) {
+    const parts = PARTS.filter(p => p.id !== "p7");
+    const avg = parts.reduce((s,p) => s + pct(p.id), 0) / parts.length;
+    $("#total").innerHTML = `<b>${Math.round(avg*100)}%</b>Parts 0–6 complete<br>${esc(cur().name)}`;
+  } else $("#total").innerHTML = "";
+}
+
+/* ---------------- RENDER HELPERS ---------------- */
+
+const ta = (k, ph, rows) => `<textarea data-k="${k}" rows="${rows||2}" placeholder="${esc(ph||"")}">${esc(g(k))}</textarea>`;
+const inp = (k, ph) => `<input type="text" data-k="${k}" value="${esc(g(k))}" placeholder="${esc(ph||"")}">`;
+const sec = (h, chip, pu) => `<div class="sec"><h2>${esc(h)}</h2>${chip?`<span class="chip${pu?" pu":""}">${esc(chip)}</span>`:""}</div>`;
+
+function qBlock(b) {
+  return (b.h ? sec(b.h, "Questions") : sec("Questions", null)) + b.items.map(([n, q]) => {
+    const k = "q_" + n;
+    return `<div class="q ${filled(g(k))?"filled":""}" data-q="${k}"><div class="n">${esc(n)}</div><div><label for="${k}">${esc(q)}</label>${ta(k,"Answer fast first. Polish never.",2).replace("<textarea","<textarea id=\""+k+"\"")}</div></div>`;
+  }).join("");
+}
+
+function storySentence() {
+  const f = k => { const v = g("sb_" + k).trim(); return v ? `<em>${esc(v)}</em>` : `<span class="blank">${esc(k)}</span>`; };
+  return `A ${f("customer")} wants ${f("goal")} but is stuck because of ${f("villain")}. We understand because ${f("empathy")} and we've ${f("authority")}. We give them ${f("plan")} so they avoid ${f("failure")} and end up ${f("success")}.`;
+}
+function onlySentence() {
+  const f = k => { const v = g("only_" + k).trim(); return v ? `<em>${esc(v)}</em>` : `<span class="blank">${esc(k)}</span>`; };
+  return `We are the only ${f("what")} that ${f("how")} for ${f("who")} in ${f("where")} who want ${f("why")} in an era of ${f("when")}.`;
+}
+const plain = html => html.replace(/<[^>]+>/g, "").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+
+function quick(b) {
+  if (b.t === "values") {
+    const sel = Array.isArray(g("values_sel")) ? g("values_sel") : [];
+    return sec("Field exercise: values", "Quick pick") + `<div class="ex">
+      <h3>Pick your top 5</h3><p>Tap up to five values. Each one must pass the 1.6 test: name a real decision it drove.</p>
+      <div class="chips">${VALUES.map(v => `<button data-act="value" data-v="${esc(v)}" class="${sel.includes(v)?"on":""}" ${!sel.includes(v)&&sel.length>=5?"disabled":""} aria-pressed="${sel.includes(v)}">${esc(v)}</button>`).join("")}</div>
+      <div class="counter ${sel.length>=3?"ok":""}">${sel.length} of 5 picked</div>
+      ${sel.length ? `<div class="grid2">${sel.map(v => `<div class="fld"><label>${esc(v)}: the decision that proves it</label>${inp("valproof_" + v, "When did this value cost you or guide you?")}</div>`).join("")}</div>` : ""}
+    </div>`;
+  }
+  if (b.t === "story") {
+    return sec("Field exercise: the one-line story", "Quick pick") + `<div class="ex">
+      <h3>Fill the blanks in one breath</h3><p>The customer is the hero. The brand is the guide.</p>
+      <div class="grid2">${STORY.map(([k,l]) => `<div class="fld"><label>${esc(l)}</label>${inp("sb_" + k)}</div>`).join("")}</div>
+      <div class="preview" data-live="story"><span class="lbl">Your story line</span>${storySentence()}</div></div>`;
+  }
+  if (b.t === "only") {
+    return sec("Field exercise: onlyness statement", "Quick pick") + `<div class="ex">
+      <h3>We are the only…</h3><p>Fill every line. If a line won't fill, that's the gap to work on.</p>
+      <div class="grid2">${ONLY.map(([k,l]) => `<div class="fld"><label>${esc(l)}</label>${inp("only_" + k)}</div>`).join("")}</div>
+      <div class="preview" data-live="only"><span class="lbl">Your onlyness statement</span>${onlySentence()}</div></div>`;
+  }
+  if (b.t === "arch") {
+    const p = g("arch_primary"), s = g("arch_secondary");
+    return sec("Field exercise: archetype", "Quick pick") + `<div class="ex">
+      <h3>Pick a primary, then a secondary</h3><p>First tap sets the <b>primary</b> (who the brand is at its core). Second tap sets the <b>secondary</b> (its flavor). Tap again to clear. Match “wants” to answer 2.4.</p>
+      <div class="arch">${ARCHETYPES.map(([n,w,pr,sl,eg]) => {
+        const c = n===p ? "pri" : n===s ? "sec2" : "";
+        return `<button data-act="arch" data-v="${esc(n)}" class="${c}" aria-pressed="${!!c}">${c?`<span class="badge">${c==="pri"?"PRIMARY":"SECONDARY"}</span>`:""}<b>${esc(n)}</b><span class="w">Wants: ${esc(w)}</span><div class="pr">${esc(pr)} · ${esc(sl)}</div><div class="eg">${esc(eg)}</div></button>`;
+      }).join("")}</div></div>`;
+  }
+  if (b.t === "voice") {
+    return sec("Field exercise: voice settings", "Quick pick") + `<div class="ex">
+      <h3>Set the dials</h3><p>One setting per line. The middle (3) is allowed, but only once.</p>
+      ${VOICE.map(([k,l,r]) => { const v = Number(g("voice_" + k)) || 0; return `<div class="dial"><span>${esc(l)}</span><div class="dots" role="group" aria-label="${esc(l)} to ${esc(r)}">${[1,2,3,4,5].map(i => `<button data-act="voice" data-k="voice_${k}" data-v="${i}" class="${v===i?"on":""}" aria-pressed="${v===i}">${i}</button>`).join("")}</div><span>${esc(r)}</span></div>`; }).join("")}
+      <p style="margin:16px 0 8px;font-weight:600">We sound ___, but never ___ (write three)</p>
+      ${[1,2,3].map(i => `<div class="grid2" style="margin-bottom:8px"><div class="fld"><label>We sound</label>${inp("pair_"+i+"_a", i===1?"Direct":"")}</div><div class="fld"><label>but never</label>${inp("pair_"+i+"_b", i===1?"cold":"")}</div></div>`).join("")}
+    </div>`;
+  }
+  if (b.t === "prism") {
+    return sec("Field exercise: identity prism", "Quick pick") + `<div class="ex">
+      <h3>Intended vs. actual</h3><p>Fill “Intended” with the client. Fill “Actual today” from 3–5 customer quotes, reviews or a short survey: “How would you describe us to a friend?” “Why did you choose us?” “What almost stopped you?” Tick <b>Gap</b> where they don't match.</p>
+      <table class="t"><thead><tr><th style="width:24%">Facet</th><th>Intended</th><th>Actual today</th><th style="width:70px">Gap?</th></tr></thead><tbody>
+      ${PRISM.map(([k,l,h]) => `<tr class="${g("prism_"+k+"_gap")===true?"isgap":""}"><td class="fac"><b>${esc(l)}</b><span>${esc(h)}</span></td><td>${ta("prism_"+k+"_int","",2)}</td><td>${ta("prism_"+k+"_act","",2)}</td><td><label class="gapbox"><input type="checkbox" data-k="prism_${k}_gap" ${g("prism_"+k+"_gap")===true?"checked":""}>Gap</label></td></tr>`).join("")}
+      </tbody></table></div>`;
+  }
+  if (b.t === "proof") {
+    return sec("Field exercise: proof strength", "Quick pick") + `<div class="ex">
+      <h3>Sort your proof into three buckets</h3><p>A strong brand has something in all three. An empty bucket is a content gap to fill next.</p>
+      <div class="grid3">
+        <div class="fld"><label>Hard proof (numbers, results)</label>${ta("proof_hard","",5)}</div>
+        <div class="fld"><label>Social proof (others vouch)</label>${ta("proof_social","",5)}</div>
+        <div class="fld"><label>Soft proof (story, values)</label>${ta("proof_soft","",5)}</div>
+      </div></div>`;
+  }
+  if (b.t === "mirrors") {
+    return sec("Field exercise: Three Mirrors", "Quick pick") + `<div class="ex">
+      <h3>Ask three people who know you well</h3><p>Text them: “In one sentence, what do I bring that others don't?” and “When do I come across at my worst?” Paste their answers word for word.</p>
+      ${[1,2,3].map(i => `<div class="grid3" style="margin-bottom:10px"><div class="fld"><label>Person ${i}</label>${inp("mirror_"+i+"_name","Name and relationship")}</div><div class="fld"><label>What I bring</label>${ta("mirror_"+i+"_bring","",2)}</div><div class="fld"><label>When I'm at my worst</label>${ta("mirror_"+i+"_worst","",2)}</div></div>`).join("")}
+    </div>`;
+  }
+  if (b.t === "energy") {
+    return sec("Field exercise: energy map", "Quick pick") + `<div class="ex energy">
+      <h3>Split 10 points</h3><p>Where does your energy come from? The highest score is how the business should build. The lowest is what to hand off.</p>
+      <div data-live="energy">${energyRows()}</div></div>`;
+  }
+  return "";
+}
+function energyTotal(){ return ENERGY.reduce((s,[k]) => s + (Number(g("energy_"+k))||0), 0); }
+function energyRows() {
+  const tot = energyTotal();
+  return ENERGY.map(([k,l]) => { const v = Number(g("energy_"+k))||0; return `<div class="row"><div><b>${esc(l)}</b><div class="ebar"><i style="width:${v*10}%"></i></div></div><div class="stepper"><button data-act="energy" data-k="energy_${k}" data-d="-1" aria-label="Less ${esc(l)}">−</button><output>${v}</output><button data-act="energy" data-k="energy_${k}" data-d="1" aria-label="More ${esc(l)}" ${tot>=10?"disabled":""}>+</button></div></div>`; }).join("")
+    + `<div class="counter ${tot===10?"ok":""}">${tot} of 10 points placed${tot===10?" ✓":""}</div>`;
+}
+
+function intel(list) {
+  return `<div class="intel"><h3>Facilitator intel: listen for</h3><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+}
+
+function navBtns() {
+  const i = STEPS.findIndex(s => s.id === step);
+  const prev = STEPS[i-1], next = STEPS[i+1];
+  return `<div class="navbtns">${prev?`<button class="btn btn-g" data-act="go" data-step="${prev.id}">← ${esc(prev.title)}</button>`:"<span></span>"}${next?`<button class="btn btn-p" data-act="go" data-step="${next.id}">${esc(next.id.startsWith("p")?"Part "+next.n+": ":"")}${esc(next.title)} →</button>`:""}</div>`;
+}
+
+/* ---------------- PAGES ---------------- */
+
+function pageStart() {
+  const c = cur();
+  const compass = `<svg class="bg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M5 24 L24 20.5 L43 24 L24 27.5 Z" fill="currentColor"/><path d="M24 5 L27.5 24 L24 43 L20.5 24 Z" fill="currentColor"/></svg>`;
+  const hero = `<div class="hero">${compass}<div class="eyebrow">Briefing</div><h1>Brand Core Clarity Assessment</h1><p>Eight parts take a business from “we sort of know who we are” to a one-page Brand Core it can hand to a designer, a copywriter or the copy tool. Part 0 is the founder. Parts 1–6 are the brand. Part 7 is the Copy Kit.</p></div>`;
+  if (!c) {
+    return hero + `<div class="card"><h3>Start a client file</h3><p style="margin-bottom:12px;color:var(--muted)">Answers save in this browser as you type. Each client gets their own file.</p>
+      <div class="grid2"><div class="fld"><label for="firstName">Client or business name</label><input type="text" id="firstName" placeholder="e.g. Ridgeline Coaching"></div></div>
+      <div style="margin-top:14px"><button class="btn btn-p" data-act="createfirst">Open the file →</button></div></div>`;
+  }
+  return hero + `
+  <div class="card"><h3>Session details</h3>
+    <div class="grid3">
+      <div class="fld"><label>Client or business</label><input type="text" data-k="__name" value="${esc(c.name)}"></div>
+      <div class="fld"><label>Who's answering</label>${inp("participants","Founder + 1–3 people who know the business")}</div>
+      <div class="fld"><label>Session date</label><input type="date" data-k="session_date" value="${esc(g("session_date"))}"></div>
+    </div>
+  </div>
+  <div class="card"><h3>Rules of engagement</h3><ol class="rules">
+    <li><span><b>Answer fast first, polish never.</b> First instincts beat marketing language.</span></li>
+    <li><span><b>Use real words:</b> the way you'd explain it to a friend at dinner.</span></li>
+    <li><span><b>If you don't know, write “don't know.”</b> Gaps are findings, not failures.</span></li>
+    <li><span><b>Give examples.</b> “We're bold” means nothing. “We told a client to fire their biggest account” means a lot.</span></li>
+  </ol></div>
+  <div class="card"><h3>The route</h3>
+    <table class="t"><thead><tr><th>When</th><th>What</th><th>Time</th></tr></thead><tbody>
+      <tr><td><b>Before</b></td><td>Client does Parts 0–3 as homework, 3–5 days ahead. Three Mirrors texts go out now.</td><td>About 60 min</td></tr>
+      <tr><td><b>Live</b></td><td>Parts 4–6 together, then fill the Brand Core.</td><td>90 min</td></tr>
+      <tr><td><b>After</b></td><td>Scorecard and next-step offer. Part 7 only for clients getting the copy tool.</td><td>30 min</td></tr>
+    </tbody></table>
+    <p class="hint" style="margin-top:10px">Every part has the same layout: <b>Objective</b>, <b>Questions</b>, a <b>Field exercise</b>, and (in facilitator mode) <b>Facilitator intel</b>.</p>
+  </div>
+  ${navBtns()}`;
+}
+
+function pagePart(p) {
+  const head = `<div class="eyebrow">Part ${esc(p.n)} of 7${p.tag?" · "+esc(p.tag):""}</div>
+    <div class="ph"><span class="big">${esc(p.n)}</span><div><h1>${esc(p.title)}</h1><p>${esc(p.sub)}</p></div></div>
+    <div class="obj"><span class="lbl">OBJECTIVE</span><p>${esc(p.goal)}</p></div>`;
+  const body = p.blocks.map(b => b.t === "qs" ? qBlock(b) : quick(b)).join("");
+  return head + body + intel(p.listen) + navBtns();
+}
+
+/* Brand Core drafts pulled from earlier answers */
+const j = (...xs) => xs.map(x => (x||"").trim()).filter(Boolean).join("\n");
+const DRAFT = {
+  core_founder: () => j(g("q_0.4"), g("q_0.1") && "Known for: " + g("q_0.1"), [1,2,3].map(i => g("mirror_"+i+"_bring")).filter(Boolean).map(x => "Mirror: " + x).join("\n")),
+  core_build: () => { const top = ENERGY.map(([k,l]) => [l, Number(g("energy_"+k))||0]).sort((a,b) => b[1]-a[1]); return j(top[0][1] ? "Builds through: " + top[0][0] + " (" + top[0][1] + "/10)" : "", top[3][1] < top[0][1] ? "Hand off: " + top[3][0] : "", g("q_0.6") && "Easiest money: " + g("q_0.6"), g("q_0.12") && "Needs beside them: " + g("q_0.12")); },
+  core_purpose: () => j(g("q_1.5"), g("q_1.7")),
+  core_values: () => { const s = Array.isArray(g("values_sel")) ? g("values_sel") : []; return s.map(v => v + (g("valproof_"+v) ? ": " + g("valproof_"+v) : "")).join("\n"); },
+  core_customer: () => j(g("q_2.1"), g("q_3.4"), g("q_2.11") && "Not for: " + g("q_2.11")),
+  core_problem: () => j(g("q_2.7") && "Villain: " + g("q_2.7"), g("q_2.10") && "In their words: " + g("q_2.10")),
+  core_job: () => j(g("q_2.3") && "Functional: " + g("q_2.3"), g("q_2.4") && "Emotional: " + g("q_2.4"), g("q_2.5") && "Social: " + g("q_2.5")),
+  core_onlyness: () => g("only_what") ? plain(onlySentence()) : "",
+  core_level: () => j(g("q_3.8"), g("q_6.9")),
+  core_onebelief: () => g("q_3.9"),
+  core_archetype: () => j(g("arch_primary") && "Primary: " + g("arch_primary") + (g("q_4.1") ? " — " + g("q_4.1") : ""), g("arch_secondary") && "Secondary: " + g("arch_secondary") + (g("q_4.2") ? " — " + g("q_4.2") : "")),
+  core_voice: () => [1,2,3].filter(i => g("pair_"+i+"_a")).map(i => "We sound " + g("pair_"+i+"_a") + ", but never " + (g("pair_"+i+"_b") || "___")).join("\n"),
+  core_promise: () => g("q_6.6"),
+  core_rtb: () => j(g("q_6.5"), g("proof_hard") && "Hard: " + g("proof_hard"), g("proof_social") && "Social: " + g("proof_social"), g("proof_soft") && "Soft: " + g("proof_soft")),
+  core_essence: () => g("q_6.8"),
+  core_story: () => g("sb_customer") ? plain(storySentence()) : "",
+  core_gap: () => j(PRISM.filter(([k]) => g("prism_"+k+"_gap")===true).map(([k,l]) => l + ": wants “" + (g("prism_"+k+"_int")||"?") + "”, seen as “" + (g("prism_"+k+"_act")||"?") + "”").join("\n"), g("q_5.1") && "Misunderstood: " + g("q_5.1"))
+};
+
+function pageCore() {
+  return `<div class="eyebrow">Synthesis</div>
+  <div class="ph"><span class="big">★</span><div><h1>The Brand Core</h1><p>The one page the client keeps on the wall.</p></div></div>
+  <div class="obj"><span class="lbl">OBJECTIVE</span><p>One sentence or a short list per box, no paragraphs. Use <b>Draft from answers</b> to pull the best lines forward, then cut.</p></div>
+  <div class="sumbar"><button class="btn btn-o" data-act="draftall">Draft every empty box from answers</button></div>
+  <div class="core">${CORE.map(([k,l,f]) => `<div class="q ${filled(g(k))?"filled":""}" data-q="${k}"><div><div class="head"><label for="${k}">${esc(l)}</label><span><span class="from">FROM ${esc(f)}</span> <button class="draft" data-act="draft" data-k="${k}">Draft from answers</button></span></div>${ta(k,"",2).replace("<textarea","<textarea id=\""+k+"\"")}</div></div>`).join("")}</div>
+  <div class="card" style="margin-top:20px"><h3>Final test</h3><p>Read the Brand Core aloud to someone who doesn't know the business. Ask: “Who is this for, what do they get, and why this one?” If they can answer all three, it's done.</p></div>
+  ${navBtns()}`;
+}
+
+function lowest() {
+  const sc = SCORE.map(r => [r, Number(g("score_" + r[0])) || 0]).filter(x => x[1] > 0);
+  if (!sc.length) return [];
+  const m = Math.min(...sc.map(x => x[1]));
+  return m < 3 ? sc.filter(x => x[1] === m).map(x => x[0]) : [];
+}
+function pageScore() {
+  const low = lowest(); const lowIds = low.map(r => r[0]);
+  return `<div class="eyebrow">Facilitator debrief</div>
+  <div class="ph"><span class="big">✔</span><div><h1>Scorecard</h1><p>Score each part after the session. The lowest score sets the next engagement.</p></div></div>
+  <table class="t score"><thead><tr><th style="width:130px">Part</th><th>Score: tap one</th><th style="width:22%">If low, offer</th></tr></thead><tbody>
+  ${SCORE.map(([n,t,a,b,c,o]) => { const v = Number(g("score_"+n))||0; return `<tr class="${lowIds.includes(n)?"low":""}"><td><b style="font-family:var(--display);font-size:22px;font-weight:400">${esc(n)}. ${esc(t)}</b></td><td><div class="lv">${[[1,"Foggy",a],[2,"Forming",b],[3,"Clear",c]].map(([s,lab,d]) => `<button data-act="score" data-k="score_${n}" data-v="${s}" class="s${s} ${v===s?"on":""}" aria-pressed="${v===s}"><b>${s} · ${lab}</b>${esc(d)}</button>`).join("")}</div></td><td>${esc(o)}</td></tr>`; }).join("")}
+  </tbody></table>
+  ${low.length ? `<div class="reco"><span class="mono" style="font-size:11px;letter-spacing:.12em;color:var(--tan)">RECOMMENDED NEXT ENGAGEMENT</span>${low.map(r => `<b>${esc(r[5])}</b><span>Part ${esc(r[0])}, ${esc(r[1])}, scored lowest.</span>`).join("<br>")}</div>` : `<p class="hint" style="margin:12px 0">Score the parts to see the recommended next engagement.</p>`}
+  <div class="card"><h3>Red flags to name out loud</h3><div class="checks">${FLAGS.map((f,i) => `<label><input type="checkbox" data-k="flag_${i}" ${g("flag_"+i)===true?"checked":""}><span>${esc(f)}</span></label>`).join("")}</div></div>
+  <div class="card"><h3>Deliverables after the session</h3><div class="checks">${DELIV.map((f,i) => `<label><input type="checkbox" data-k="deliv_${i}" ${g("deliv_"+i)===true?"checked":""}><span>${esc(f)}</span></label>`).join("")}</div></div>
+  <div class="card"><h3>Facilitator notes</h3>${ta("fac_notes","What surprised you? Where did the room go quiet?",5)}</div>
+  ${navBtns()}`;
+}
+
+function dlItem(label, val) {
+  const v = Array.isArray(val) ? val.join(", ") : (val === true ? "Yes" : val);
+  return `<dt>${esc(label)}</dt><dd class="${filled(v)?"":"empty"}">${filled(v) ? esc(v) : "No answer"}</dd>`;
+}
+function pageSummary() {
+  const c = cur(); let h = `<div class="eyebrow">Summary</div><div class="ph"><span class="big">☰</span><div><h1>${esc(c.name)}</h1><p>${esc(g("participants"))}${g("session_date")?" · "+esc(g("session_date")):""}</p></div></div>
+  <div class="sumbar"><button class="btn btn-p" data-act="print">Print or save as PDF</button><button class="btn btn-o" data-act="exportmd">Download Markdown for the copy tool</button><button class="btn btn-dk" data-act="exportjson">Download backup (.json)</button></div><div class="sum">`;
+  h += `<h2>Brand Core</h2><dl>${CORE.map(([k,l]) => dlItem(l, g(k))).join("")}</dl>`;
+  PARTS.forEach(p => {
+    h += `<h2>Part ${esc(p.n)}: ${esc(p.title)}</h2><dl>`;
+    p.blocks.forEach(b => { h += summaryBlock(b, dlItem); });
+    h += `</dl>`;
+  });
+  h += `<h2>Scorecard</h2><dl>${SCORE.map(r => dlItem(r[0] + ". " + r[1], g("score_"+r[0]) ? g("score_"+r[0]) + " / 3" : "")).join("")}${dlItem("Red flags", FLAGS.filter((f,i) => g("flag_"+i)===true))}${dlItem("Notes", g("fac_notes"))}</dl></div>`;
+  return h + navBtns();
+}
+function summaryBlock(b, item) {
+  let h = "";
+  if (b.t === "qs") b.items.forEach(([n,q]) => h += item(n + " " + q, g("q_"+n)));
+  if (b.t === "values") { const s = Array.isArray(g("values_sel")) ? g("values_sel") : []; h += item("Values", s.map(v => v + (g("valproof_"+v) ? " (" + g("valproof_"+v) + ")" : ""))); }
+  if (b.t === "story") h += item("Story line", g("sb_customer") ? plain(storySentence()) : "");
+  if (b.t === "only") h += item("Onlyness statement", g("only_what") ? plain(onlySentence()) : "");
+  if (b.t === "arch") h += item("Archetype", [g("arch_primary") && "Primary: " + g("arch_primary"), g("arch_secondary") && "Secondary: " + g("arch_secondary")].filter(Boolean));
+  if (b.t === "voice") { h += item("Voice dials", VOICE.filter(([k]) => g("voice_"+k)).map(([k,l,r]) => l + "–" + r + ": " + g("voice_"+k) + "/5")); h += item("We sound / but never", [1,2,3].filter(i => g("pair_"+i+"_a")).map(i => g("pair_"+i+"_a") + " / " + g("pair_"+i+"_b"))); }
+  if (b.t === "prism") PRISM.forEach(([k,l]) => h += item(l + (g("prism_"+k+"_gap")===true ? " (GAP)" : ""), [g("prism_"+k+"_int") && "Intended: " + g("prism_"+k+"_int"), g("prism_"+k+"_act") && "Actual: " + g("prism_"+k+"_act")].filter(Boolean).join("\n")));
+  if (b.t === "proof") { h += item("Hard proof", g("proof_hard")); h += item("Social proof", g("proof_social")); h += item("Soft proof", g("proof_soft")); }
+  if (b.t === "mirrors") [1,2,3].forEach(i => h += item("Mirror " + i + (g("mirror_"+i+"_name") ? " (" + g("mirror_"+i+"_name") + ")" : ""), [g("mirror_"+i+"_bring") && "Brings: " + g("mirror_"+i+"_bring"), g("mirror_"+i+"_worst") && "At worst: " + g("mirror_"+i+"_worst")].filter(Boolean).join("\n")));
+  if (b.t === "energy") h += item("Energy map", ENERGY.map(([k,l]) => l + ": " + (Number(g("energy_"+k))||0) + "/10").join("\n"));
+  return h;
+}
+
+/* ---------------- MARKDOWN EXPORT ---------------- */
+
+function toMarkdown() {
+  const c = cur(); const out = [];
+  const item = (label, val) => { const v = Array.isArray(val) ? val.join("; ") : (val === true ? "Yes" : val); out.push(`**${label}**\n${filled(v) ? v : "_No answer_"}\n`); return ""; };
+  out.push(`# Brand Core: ${c.name}\n`);
+  out.push(`Participants: ${g("participants") || "-"}  \nSession date: ${g("session_date") || "-"}  \nExported: ${new Date().toISOString().slice(0,10)}\n`);
+  out.push(`## Brand Core\n`); CORE.forEach(([k,l]) => item(l, g(k)));
+  PARTS.forEach(p => { out.push(`## Part ${p.n}: ${p.title}\n`); p.blocks.forEach(b => summaryBlock(b, item)); });
+  out.push(`## Scorecard\n`); SCORE.forEach(r => item(r[0] + ". " + r[1], g("score_"+r[0]) ? g("score_"+r[0]) + " / 3" : ""));
+  item("Red flags", FLAGS.filter((f,i) => g("flag_"+i)===true)); item("Facilitator notes", g("fac_notes"));
+  return out.join("\n");
+}
+function slug(s){ return String(s||"client").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "client"; }
+function download(name, text, type) {
+  const blob = new Blob([text], {type}); const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ---------------- MODAL ---------------- */
+
+function modal(html){ $("#modalBox").innerHTML = html; $("#modal").classList.add("on"); const f = $("#modalBox input"); if (f) f.focus(); }
+function closeModal(){ $("#modal").classList.remove("on"); }
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+function openSettings() {
+  modal(`<h3 id="modalTitle">Google Sheet sync</h3>
+    <p>Paste the web app URL from the Apps Script setup (see README). Answers then copy to your Sheet a few seconds after each change. The URL is stored only in this browser, never in the page code.</p>
+    <div class="fld"><label for="whUrl">Web app URL</label><input type="url" id="whUrl" value="${esc(db.settings.webhook)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
+    <p>Leave blank to keep data in this browser only.</p>
+    <div class="acts"><button class="btn btn-g" data-act="close">Cancel</button><button class="btn btn-p" data-act="savesettings">Save</button></div>`);
+}
+
+/* ---------------- ROUTER ---------------- */
+
+function go(id) {
+  if (!cur() && id !== "start") id = "start";
+  step = id;
+  const p = PARTS.find(x => x.id === id);
+  main.innerHTML = id === "start" ? pageStart() : p ? pagePart(p) : id === "core" ? pageCore() : id === "score" ? pageScore() : pageSummary();
+  refreshNav(); growAll(); window.scrollTo(0, 0);
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+function rerender() { const y = window.scrollY; const a = document.activeElement && document.activeElement.id; go(step); window.scrollTo(0, y); if (a && document.getElementById(a)) document.getElementById(a).focus({preventScroll:true}); }
+function grow(el){ el.style.height = "auto"; el.style.height = Math.max(el.scrollHeight + 2, 64) + "px"; }
+function growAll(){ main.querySelectorAll("textarea").forEach(grow); }
+
+/* ---------------- EVENTS ---------------- */
+
+main.addEventListener("input", e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  if (k === "__name") { cur().name = el.value || "Untitled client"; cur().updated = new Date().toISOString(); queueSave(); renderClients(); refreshNav(); return; }
+  const v = el.type === "checkbox" ? el.checked : el.value;
+  setv(k, v);
+  if (el.tagName === "TEXTAREA") grow(el);
+  const q = el.closest(".q"); if (q) q.classList.toggle("filled", filled(v));
+  const tr = el.closest("tr"); if (tr && k.endsWith("_gap")) tr.classList.toggle("isgap", v === true);
+  const s = main.querySelector('[data-live="story"]'); if (s && k.startsWith("sb_")) s.innerHTML = `<span class="lbl">Your story line</span>${storySentence()}`;
+  const o = main.querySelector('[data-live="only"]'); if (o && k.startsWith("only_")) o.innerHTML = `<span class="lbl">Your onlyness statement</span>${onlySentence()}`;
+});
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (b.closest(".menu")) b.closest(".menu").removeAttribute("open");
+  if (act === "go") { e.preventDefault(); go(b.dataset.step); return; }
+  if (act === "close") { closeModal(); return; }
+  if (act === "createfirst") { const n = $("#firstName").value.trim(); newClient(n || "New client"); return; }
+  if (act === "newclient") {
+    modal(`<h3 id="modalTitle">New client</h3><div class="fld"><label for="ncName">Client or business name</label><input type="text" id="ncName"></div><div class="acts"><button class="btn btn-g" data-act="close">Cancel</button><button class="btn btn-p" data-act="ncSave">Create</button></div>`);
+    return;
+  }
+  if (act === "ncSave") { const n = $("#ncName").value.trim(); closeModal(); newClient(n || "New client"); return; }
+  if (act === "settings") { openSettings(); return; }
+  if (act === "savesettings") { db.settings.webhook = $("#whUrl").value.trim(); persist(); closeModal(); if (db.settings.webhook && cur()) sync(true); else setStatus("saved", "Sheet sync off"); return; }
+  if (!cur()) { if (["exportmd","exportjson","syncnow","renameclient","deleteclient"].includes(act)) { setStatus("err", "Open a client first"); return; } }
+  if (act === "importjson") { $("#importFile").click(); return; }
+  if (act === "exportmd") { download(slug(cur().name) + "-brand-core.md", toMarkdown(), "text/markdown"); return; }
+  if (act === "exportjson") { download(slug(cur().name) + "-brand-core-backup.json", JSON.stringify(cur(), null, 2), "application/json"); return; }
+  if (act === "syncnow") { sync(true); return; }
+  if (act === "print") { window.print(); return; }
+  if (act === "renameclient") {
+    modal(`<h3 id="modalTitle">Rename client</h3><div class="fld"><label for="rnName">Client or business name</label><input type="text" id="rnName" value="${esc(cur().name)}"></div><div class="acts"><button class="btn btn-g" data-act="close">Cancel</button><button class="btn btn-p" data-act="rnSave">Save</button></div>`);
+    return;
+  }
+  if (act === "rnSave") { cur().name = $("#rnName").value.trim() || cur().name; persist(); closeModal(); renderClients(); rerender(); return; }
+  if (act === "deleteclient") {
+    modal(`<h3 id="modalTitle">Delete ${esc(cur().name)}?</h3><p>This removes the file from this browser only. Download a backup first if you might need it. Anything already sent to your Google Sheet stays there.</p><div class="acts"><button class="btn btn-g" data-act="close">Keep it</button><button class="btn btn-p" style="background:var(--warn)" data-act="delConfirm">Delete</button></div>`);
+    return;
+  }
+  if (act === "delConfirm") { delete db.clients[db.current]; db.current = Object.keys(db.clients)[0] || null; persist(); closeModal(); renderClients(); go("start"); return; }
+  if (act === "value") {
+    const s = Array.isArray(g("values_sel")) ? g("values_sel").slice() : []; const v = b.dataset.v; const i = s.indexOf(v);
+    if (i >= 0) s.splice(i, 1); else if (s.length < 5) s.push(v);
+    setv("values_sel", s); rerender(); return;
+  }
+  if (act === "arch") {
+    const v = b.dataset.v; let p = g("arch_primary"), s = g("arch_secondary");
+    if (v === p) { p = s; s = ""; } else if (v === s) { s = ""; } else if (!p) { p = v; } else { s = v; }
+    setv("arch_primary", p); setv("arch_secondary", s); rerender(); return;
+  }
+  if (act === "voice" || act === "score") {
+    const v = Number(b.dataset.v); setv(b.dataset.k, Number(g(b.dataset.k)) === v ? "" : v); rerender(); return;
+  }
+  if (act === "energy") {
+    const k = b.dataset.k, d = Number(b.dataset.d), now = Number(g(k)) || 0;
+    const nv = Math.max(0, Math.min(10, now + d)); if (d > 0 && energyTotal() >= 10) return;
+    setv(k, nv); const box = main.querySelector('[data-live="energy"]'); if (box) box.innerHTML = energyRows(); return;
+  }
+  if (act === "draft") {
+    const k = b.dataset.k; const d = DRAFT[k] ? DRAFT[k]() : "";
+    if (!d) { setStatus("err", "Nothing to draft from yet"); return; }
+    const el = document.getElementById(k);
+    if (g(k).trim() && g(k).trim() !== d.trim()) { setv(k + "__prev", g(k)); }
+    setv(k, d); if (el) { el.value = d; grow(el); el.closest(".q").classList.add("filled"); }
+    return;
+  }
+  if (act === "draftall") { CORE.forEach(([k]) => { if (!g(k).trim() && DRAFT[k]) { const d = DRAFT[k](); if (d) setv(k, d); } }); rerender(); return; }
+});
+
+$("#importFile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const c = JSON.parse(r.result);
+      if (!c || typeof c !== "object" || !c.a) throw new Error("bad file");
+      const id = c.id && !db.clients[c.id] ? c.id : uid();
+      db.clients[id] = {id, name: String(c.name || "Restored client"), created: c.created || new Date().toISOString(), updated: new Date().toISOString(), a: c.a};
+      db.current = id; persist(); renderClients(); go("start"); setStatus("saved", "Backup restored");
+    } catch (err) { setStatus("err", "That file isn't a Brand Core backup"); }
+    e.target.value = "";
+  };
+  r.readAsText(f);
+});
+
+const fac = $("#facToggle");
+fac.checked = !!db.settings.fac; document.body.classList.toggle("fac", fac.checked);
+fac.addEventListener("change", () => { db.settings.fac = fac.checked; document.body.classList.toggle("fac", fac.checked); persist(); });
+
+window.addEventListener("beforeunload", () => { clearTimeout(saveT); persist(); });
+
+/* ---------------- BOOT ---------------- */
+if (db.current && !db.clients[db.current]) db.current = Object.keys(db.clients)[0] || null;
+renderClients();
+const h = (location.hash || "").slice(1);
+go(STEPS.some(s => s.id === h) ? h : "start");
+if (cur()) setStatus("saved", "Saved in this browser");
+})();
+</script>
+</body>
+</html>
